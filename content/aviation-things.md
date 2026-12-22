@@ -1,7 +1,7 @@
 ---
 title: 'Aviation Things'
 description: 'just my thoughts and stories related to aircrafts'
-pubDate: '7 Dec 2024'
+pubDate: '2024-12-07'
 category: 'life'
 ---
 

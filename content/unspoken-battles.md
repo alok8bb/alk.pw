@@ -1,7 +1,7 @@
 ---
 title: 'Unspoken Battles'
 description: 'Life with long-term health issues'
-pubDate: '28 Aug 2024'
+pubDate: '2024-08-28'
 category: 'life'
 ---
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Instrument_Serif, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import Script from 'next/script';
 import './globals.css';
 
@@ -16,7 +17,19 @@ const instrumentSerif = Instrument_Serif({
     display: 'swap',
 });
 
-const fontVariables = [inter.variable, instrumentSerif.variable].join(' ');
+const geistMono = localFont({
+    src: './fonts/GeistMonoVF.woff',
+    variable: '--font-geist-mono',
+    weight: '100 900',
+    display: 'swap',
+    preload: false,
+});
+
+const fontVariables = [
+    inter.variable,
+    instrumentSerif.variable,
+    geistMono.variable,
+].join(' ');
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://alk.pw'),

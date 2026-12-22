@@ -15,7 +15,7 @@ export const experiences: Experience[] = [
             'Worked across most of the product as it moved from lending and borrowing into LP and delta-neutral trading tools, covering product UI, backend systems and deployments.',
         startDate: '2025-03',
         endDate: '2026-05',
-        link: 'https://paystream.finance',
+        link: 'https://x.com/Paystreamlabs',
     },
     {
         position: 'Developer',

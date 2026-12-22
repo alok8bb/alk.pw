@@ -1,9 +1,9 @@
 ---
 title: '01. brokenstack - beginning'
 description: 'why this blog.'
-pubDate: '2 May 2024'
+pubDate: '2024-05-02'
 category: 'life'
-updatedDate: '29 June 2024'
+updatedDate: '2024-06-29'
 ---
 
 A few days back I saw numerous blog websites and liked their minimal look and feel. Although I write *some* blogs on [realogs](https://blog.realogs.in) I still wanted to have such a minimal site for my writings. Therefore I decided to get a small quick blog running.

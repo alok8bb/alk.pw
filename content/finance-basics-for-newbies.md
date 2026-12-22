@@ -1,7 +1,7 @@
 ---
 title: 'Finance Basics for Newbies'
 description: "Let's go over some things that you should know when it comes to money and how to manage it."
-pubDate: '10 Sep 2025'
+pubDate: '2025-09-10'
 category: 'life'
 ---
 

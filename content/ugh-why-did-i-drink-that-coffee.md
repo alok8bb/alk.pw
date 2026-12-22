@@ -1,7 +1,7 @@
 ---
 title: 'Ugh, Why Did I Drink That Coffee?'
 description: 'How coffee and sickness ruined my night, and why you should never have coffee after noon'
-pubDate: '11 Aug 2024'
+pubDate: '2024-08-11'
 category: 'life'
 ---
 

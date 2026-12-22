@@ -22,6 +22,16 @@ export type Post = {
   html: string;
 }
 
+// Frontmatter dates must be ISO (YYYY-MM-DD). Other formats are parsed in the
+// build machine's timezone, which can shift the published date by a day.
+function toISODate(value: unknown, file: string): string {
+  const date = value instanceof Date ? value.toISOString().slice(0, 10) : value
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error(`${file}: pubDate must be YYYY-MM-DD, got "${value}"`)
+  }
+  return date
+}
+
 function getPostFiles() {
   return fs.readdirSync(postsDirectory)
 }
@@ -33,8 +43,8 @@ function getParser() {
     .use(remarkRehype)              
     .use(rehypeSlug)               
     .use(rehypePrettyCode, {
-      theme: 'houston',
-      keepBackground: true,
+      theme: { dark: 'houston', light: 'github-light' },
+      keepBackground: false,
     })
     .use(rehypeResolveAndRewriteImgs, { assetsDir: path.join(process.cwd(), 'content', 'assets') })
     .use(rehypeMarkZoomable)
@@ -51,13 +61,12 @@ export async function getPostById(id: string): Promise<Post | null> {
     const { data, content } = matter(await fs.promises.readFile(fullPath, 'utf8'))
 
     const html = await parser.process(content)
-    const pubDate = new Date(data.pubDate)
 
     return {
       ...data,
       title: data.title as string,
       id: realId,
-      pubDate: `${pubDate.toISOString().slice(0, 10)}`,
+      pubDate: toISODate(data.pubDate, `${realId}.md`),
       description: data.description as string,
       category: data.category as string,
       html: html.value.toString(),

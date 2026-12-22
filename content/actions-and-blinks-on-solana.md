@@ -1,7 +1,7 @@
 ---
 title: 'Actions & Blinks on Solana'
 description: 'Actions and Blinks explained'
-pubDate: '13 Sep 2024'
+pubDate: '2024-09-13'
 category: 'tech'
 ---
 
@@ -19,15 +19,17 @@ The typical action workflow is as follows:
 In essence, actions are a specification for building APIs that facilitate services based on metadata and construct transactions using the user's public key. These APIs open up possibilities for users to interact with dApps without leaving their current application.
 ## Blinks
 Blinks, short for "blockchain links," allow action-aware clients like browser extensions (of wallets) or bots to display additional UI capabilities to the user. A blink functions as a feature-rich URL that clients parse to inject additional UI directly into the application the user is browsing.
-Blinks are now supported on X.com. For example, anyone can share a link to exchange their token on Jupiter exchange with a URL like [https://jup.ag/swap/SOL-JUP](https://jup.ag/swap/SOL-JUP). If the link is a blink, it'll be rendered like this:<p align="center">
-<img src="https://i.imgur.com/jppFHbg.png" alt="jup blink" width="400" style=""></p>
+Blinks are now supported on X.com. For example, anyone can share a link to exchange their token on Jupiter exchange with a URL like [https://jup.ag/swap/SOL-JUP](https://jup.ag/swap/SOL-JUP). If the link is a blink, it'll be rendered like this:
+
+![Jupiter swap blink](assets/blink_jupiter.png)
 
 This UI is added by the browser extension, in this case, Solflare. Whenever it encounters a link that is a blink, it turns it into such cards.
 
 To enable Blinks in Solflare, go to Settings > Security & Privacy and Enable Actions and in Phantom, the setting is inside experimental features.
 
 Here's an example of a blink I created for a personal project and how it works behind the scenes:
-<p align="center"><img src="https://imgur.com/YQwWFHz.png" width="400" alt="solaris auction blink"/></p>
+
+![Solaris auction blink](assets/blink_solaris_auction.png)
 
 As you can see, it contains a few buttons and an option for a custom amount, just like the Jupiter blink. The blink appears whenever the wallet encounters a URL for my website, and the way it knows what to render goes like this:
 It first makes a request to see if there's an `actions.json` file hosted on the root of the domain, in my case `https://solaris-auctions.alk.pw/actions.json`. This file contains information about which path patterns to match and where to look for their related actions. We can create multiple actions and map them to different endpoints on the main URL. With `actions.json`, the extension will be able to find exactly where to make the action request. For this simple blink, the `actions.json` looks like this:
@@ -82,9 +84,9 @@ This is the metadata of an action. Using this metadata, the browser extension is
 Once any of the buttons is pressed, a `POST` request will be made to the corresponding URL specified with the user's public key. Then, from the API, the dApp can create a transaction with the user's public key and send it back. The wallet will receive it and prompt for signing the transaction.
 
 This happens all in no time, so the user directly sees the signing prompt on the browser extension and doesn't have to leave the current page to make transactions.
-![Working of Blinks](https://imgur.com/xKcgEo2.png)
+![Working of Blinks](assets/blink_workflow.png)
 
-📎 Resources to get started with building Blinks and Solana Actions:<br>
-[Official docs from which this blog is inspired from](https://solana.com/docs/advanced/actions)<br>
-[Create own Blink by Solandy - YouTube Video ](https://youtu.be/dLpu6vYsTaI?si=FZrusEV4Lszo6VZK)<br>
-[Quick Start Guide - Dialect](https://dashboard.dialect.to/actions)
+📎 Resources to get started with building Blinks and Solana Actions:
+- [Official docs from which this blog is inspired from](https://solana.com/docs/advanced/actions)
+- [Create own Blink by Solandy - YouTube Video ](https://youtu.be/dLpu6vYsTaI?si=FZrusEV4Lszo6VZK)
+- [Quick Start Guide - Dialect](https://dashboard.dialect.to/actions)

@@ -1,7 +1,7 @@
 ---
 title: 'Validators on Solana Blockchain'
 description: "Understanding the Solana validators and ecosystem"
-pubDate: '16 Sep 2025'
+pubDate: '2025-09-16'
 category: 'tech'
 ---
 

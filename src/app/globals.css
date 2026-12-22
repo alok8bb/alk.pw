@@ -120,18 +120,23 @@
     --color-accent-foreground: var(--accent-foreground);
     --color-outline: var(--outline);
     --font-sans: var(--font-inter);
+    --font-mono: var(--font-geist-mono);
 }
 
 body,
 button,
 input,
 textarea,
-select,
+select {
+    font-family: var(--font-inter), sans-serif;
+}
+
 pre,
 code,
 kbd,
 samp {
-    font-family: var(--font-inter), sans-serif;
+    font-family:
+        var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
@@ -387,7 +392,6 @@ body {
     pointer-events: none;
     user-select: none;
     -webkit-user-drag: none;
-    filter: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -547,18 +551,25 @@ pre {
 }
 
 pre code {
+    font-size: 0.875rem;
+    line-height: 1.7;
     white-space: pre;
     word-wrap: normal;
     overflow-wrap: normal;
     word-break: normal;
 }
 
+/* Token colors come from the dual Shiki themes set in src/lib/api.ts */
 pre code span {
-    color: inherit !important;
+    color: var(--shiki-dark);
+    font-style: var(--shiki-dark-font-style, inherit);
+    font-weight: var(--shiki-dark-font-weight, inherit);
 }
 
-img {
-    filter: grayscale(1);
+:root[data-theme='light'] pre code span {
+    color: var(--shiki-light);
+    font-style: var(--shiki-light-font-style, inherit);
+    font-weight: var(--shiki-light-font-weight, inherit);
 }
 
 @layer components {
@@ -612,6 +623,6 @@ img {
     }
 
     .rehype-content img {
-        @apply my-4 h-auto max-w-full rounded;
+        @apply mx-auto my-4 block h-auto max-h-136 w-auto max-w-full rounded;
     }
 }

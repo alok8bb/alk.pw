@@ -1,7 +1,7 @@
 ---
 title: 'Lessons from a Hack: Securing systems properly when using UFW with Docker'
 description: 'My MongoDB was hacked because Docker mapped port 27017 publicly, bypassing UFW. The hacker demanded a ransom for the stolen data. Prevent this by using -p 127.0.0.1:27017:27017 to bind the port locally and secure your database or docker images'
-pubDate: '4 Jun 2024'
+pubDate: '2024-06-04'
 category: 'tech'
 ---
 
@@ -12,7 +12,7 @@ I recently purchased a server from Contabo.com. After provisioning, I performed 
 My goal was to host a project that used MongoDB as the database. To do this, I installed Docker, pulled the MongoDB image, and ran the container using the `-p` flag to bind the local port to MongoDB’s default port 27017. Since I was connected with Tailscale, I could access the database locally for testing, and everything seemed to be working perfectly.
 
 However, after some time, I noticed in MongoDB Compass that all my databases had vanished. Instead, there was a single database containing a document demanding a ransom: "*All your data is backed up. Pay 0.005 BTC to [address] to get the data back. If not paid within 48 hours, the data will be made public.*" Even though the data wasn't critical, the realization that someone had accessed my server was alarming.
-![Hacker Demand](/mongodb_ss.png)
+![Hacker Demand](assets/hack_mongodb_ransom.png)
 
 Upon investigation, I discovered the root cause: Contabo doesn’t provide a free external firewall, and my internal firewall was not configured properly. The hacker accessed the database because port 27017 was open to the public. This vulnerability arose because Docker, by default, maps the `-p` flag to open the specified port in iptables, bypassing UFW (Uncomplicated Firewall). Consequently, an external firewall would have been necessary to prevent this.
 

@@ -1,7 +1,7 @@
 ---
 title: 'Plotting candlestick charts for ERC20 tokens using GeckoTerminal API & Plotly'
 description: "Simple erc20 chart plotting snippet"
-pubDate: '27 Jun 2024'
+pubDate: '2024-06-27'
 category: 'tech'
 ---
 

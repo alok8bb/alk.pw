@@ -37,8 +37,8 @@ Body, muted, subtle, accent, accent-foreground, focus-ring, and outline pairs me
 ## Typography
 
 - Instrument Serif is used for primary page titles and the homepage name.
-- Inter is used across section headings, navigation, body copy, metadata, and
-  code.
+- Inter is used across section headings, navigation, body copy, and metadata.
+- Geist Mono is used for code, with syntax colors in both themes.
 - Dates and local time use Inter with tabular numerals for alignment.
 
 Keep the name modest, body text at reading size, and metadata quiet. Avoid display-sized taglines, technology badges, and decorative labels.
