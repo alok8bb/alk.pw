@@ -7,7 +7,7 @@ import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import PhotoStack from './components/PhotoStack';
 import SocialLinks from './components/SocialLinks';
-import { experiences } from './data/experience';
+import { type Experience, experiences } from './data/experience';
 import { projects } from './data/projects';
 
 const monthYearFormatter = new Intl.DateTimeFormat('en', {
@@ -37,12 +37,53 @@ function formatPostDate(value: string) {
     return monthYearFormatter.format(new Date(`${value}T00:00:00Z`));
 }
 
-function getExperienceHoverClass(company: string) {
-    if (company === 'Paystream Finance') return 'experience-paystream';
-    if (company === '株式会社HumAIn') return 'experience-humain';
-    if (company === 'Independent') return 'experience-independent';
+function CompanyName({ experience }: { experience: Experience }) {
+    const { company, link, logo, mark, variant } = experience;
+    const variantClass = variant ? `company-${variant}` : '';
+    const content = (
+        <>
+            {logo ? (
+                <span className="company-logo inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[5px] align-middle">
+                    <Image
+                        src={logo}
+                        alt=""
+                        width={16}
+                        height={16}
+                        className="block h-full w-full object-cover"
+                    />
+                </span>
+            ) : null}
+            {variant ? (
+                <CompanyShine variant={variant}>{company}</CompanyShine>
+            ) : (
+                company
+            )}
+            {mark ? (
+                <span aria-hidden="true" className={`${variantClass}-mark`}>
+                    {mark}
+                </span>
+            ) : null}
+        </>
+    );
 
-    return '';
+    if (!link) {
+        return (
+            <span className={`${variantClass} inline-flex items-center gap-1`}>
+                {content}
+            </span>
+        );
+    }
+
+    return (
+        <a
+            href={link}
+            target="_blank"
+            rel="noreferrer"
+            className={`company-link ${variantClass} decoration-outline focus-visible:outline-accent ml-1 inline-flex items-center gap-1.5 align-middle underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4`}
+        >
+            {content}
+        </a>
+    );
 }
 
 function SectionHeader({
@@ -133,59 +174,20 @@ export default async function Home() {
                         {experiences.map((experience) => (
                             <article
                                 key={`${experience.company}-${experience.position}`}
-                                className={`flex gap-4 py-2 sm:gap-6 ${getExperienceHoverClass(
-                                    experience.company
-                                )}`}
+                                className={`flex gap-4 py-2 sm:gap-6 ${
+                                    experience.variant
+                                        ? `experience-${experience.variant}`
+                                        : ''
+                                }`}
                             >
                                 <div className="min-w-0 flex-1">
                                     <h3 className="text-foreground text-[0.95rem] leading-6 font-semibold">
                                         {experience.position}{' '}
                                         <span className="text-muted font-normal">
                                             at{' '}
-                                            {experience.link ? (
-                                                <a
-                                                    href={experience.link}
-                                                    target="_blank"
-                                                    rel="noreferrer"
-                                                    className="company-link company-paystream group/paystream decoration-outline focus-visible:outline-accent ml-1 inline-flex items-center gap-1.5 align-middle underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
-                                                >
-                                                    {experience.company ===
-                                                    'Paystream Finance' ? (
-                                                        <span className="company-logo inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[5px] align-middle">
-                                                            <Image
-                                                                src="/logo/paystream.jpg"
-                                                                alt=""
-                                                                width={16}
-                                                                height={16}
-                                                                className="block h-full w-full object-cover"
-                                                            />
-                                                        </span>
-                                                    ) : null}
-                                                    <CompanyShine variant="paystream">
-                                                        Paystream Finance
-                                                    </CompanyShine>
-                                                </a>
-                                            ) : experience.company ===
-                                              '株式会社HumAIn' ? (
-                                                <CompanyShine variant="humain">
-                                                    {experience.company}
-                                                </CompanyShine>
-                                            ) : experience.company ===
-                                              'Independent' ? (
-                                                <span className="company-independent inline-flex items-center gap-1">
-                                                    <CompanyShine variant="independent">
-                                                        {experience.company}
-                                                    </CompanyShine>
-                                                    <span
-                                                        aria-hidden="true"
-                                                        className="company-independent-mark"
-                                                    >
-                                                        🌱
-                                                    </span>
-                                                </span>
-                                            ) : (
-                                                experience.company
-                                            )}
+                                            <CompanyName
+                                                experience={experience}
+                                            />
                                         </span>
                                     </h3>
                                     <p className="text-muted mt-2 max-w-140 text-sm leading-6">

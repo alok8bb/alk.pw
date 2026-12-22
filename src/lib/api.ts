@@ -55,6 +55,9 @@ const parser = getParser()
 
 export async function getPostById(id: string): Promise<Post | null> {
   const realId = id.replace(/\.md$/, '')
+  // Ids come from URLs, so never let one point outside the content directory
+  if (!/^[\w-]+$/.test(realId)) return null
+
   const fullPath = path.join(postsDirectory, `${realId}.md`)
   
   try {
@@ -76,18 +79,6 @@ export async function getPostById(id: string): Promise<Post | null> {
       return null
     }
     throw error
-  }
-}
-
-export async function getPageMarkdown(string_: string) {
-  const { data, content } = matter(
-    fs.readFileSync(path.join('_pages', string_), 'utf8'),
-  )
-  const html = await parser.process(content)
-
-  return {
-    ...data,
-    html: html.value.toString(),
   }
 }
 

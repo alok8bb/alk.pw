@@ -293,12 +293,8 @@ export default function PhotoStack() {
                                             alt=""
                                             fill
                                             draggable={false}
-                                            quality={100}
-                                            sizes={
-                                                depth === 0
-                                                    ? '(min-width: 768px) 480px, 0px'
-                                                    : '(min-width: 768px) 240px, 0px'
-                                            }
+                                            quality={95}
+                                            sizes="(min-width: 768px) 320px, 0px"
                                             className="photo-stack-image"
                                         />
                                         <span className="photo-stack-image-shade" />

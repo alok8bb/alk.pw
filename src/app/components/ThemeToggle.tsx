@@ -6,9 +6,13 @@ import type { MouseEvent, PointerEvent } from 'react';
 type Theme = 'light' | 'dark';
 
 function getCurrentTheme(): Theme {
-    return document.documentElement.dataset.theme === 'light'
-        ? 'light'
-        : 'dark';
+    const chosen = document.documentElement.dataset.theme;
+    if (chosen === 'light' || chosen === 'dark') return chosen;
+
+    // No saved choice: the CSS follows the system setting
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
 }
 
 export default function ThemeToggle() {

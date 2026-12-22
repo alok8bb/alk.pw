@@ -5,6 +5,10 @@ export type Experience = {
     startDate: string;
     endDate: string;
     link?: string;
+    logo?: string;
+    mark?: string;
+    /** Hover color treatment; needs matching company-* styles in globals.css */
+    variant?: 'paystream' | 'humain' | 'independent';
 };
 
 export const experiences: Experience[] = [
@@ -16,6 +20,8 @@ export const experiences: Experience[] = [
         startDate: '2025-03',
         endDate: '2026-05',
         link: 'https://x.com/Paystreamlabs',
+        logo: '/logo/paystream.jpg',
+        variant: 'paystream',
     },
     {
         position: 'Developer',
@@ -24,6 +30,7 @@ export const experiences: Experience[] = [
             'Worked mainly on the frontend for a private healthcare product, building product screens and components while touching the backend where needed.',
         startDate: '2024-10',
         endDate: '2025-02',
+        variant: 'humain',
     },
     {
         position: 'Freelance Engineer',
@@ -32,5 +39,7 @@ export const experiences: Experience[] = [
             'Built web products, blockchain integrations, and automation bots for independent clients.',
         startDate: '2022',
         endDate: '2024',
+        mark: '🌱',
+        variant: 'independent',
     },
 ];

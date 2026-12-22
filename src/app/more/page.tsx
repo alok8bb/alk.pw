@@ -1,5 +1,13 @@
 import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+    title: 'About',
+    description:
+        'How Alok Pawar got into software, interests beyond work, and setup.',
+    path: '/more',
+});
 
 const setup = [
     {

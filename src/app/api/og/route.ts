@@ -31,13 +31,10 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const slug = searchParams.get('slug');
 
-    if (!slug) {
-      return new Response('Missing slug parameter', { status: 400 });
-    }
-
-    const post = await getPostById(slug);
-    if (!post) {
-      return new Response(`Post not found: ${slug}`, { status: 404 });
+    // Without a slug, render the default image for non-post pages
+    const post = slug ? await getPostById(slug) : null;
+    if (slug && !post) {
+      return new Response('Post not found', { status: 404 });
     }
 
     // Load fonts
@@ -69,7 +66,7 @@ export async function GET(request: NextRequest) {
             lineHeight: 1.1,
           }
         },
-        post.title
+        post ? post.title : 'Alok Pawar'
       ),
       React.createElement(
         'div',
@@ -91,7 +88,7 @@ export async function GET(request: NextRequest) {
               marginBottom: '8px',
             }
           },
-          'brokenstack by Alok'
+          post ? 'brokenstack by Alok' : 'Developer'
         ),
         React.createElement(
           'div',
@@ -102,7 +99,7 @@ export async function GET(request: NextRequest) {
               color: '#A3A3A3',
             }
           },
-          'blog.alk.pw/'
+          post ? 'blog.alk.pw/' : 'alk.pw'
         )
       )
     );
@@ -147,7 +144,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse(new Uint8Array(png), {
       headers: {
         'Content-Type': 'image/png',
-        'Cache-Control': 'public, max-age=31536000, immutable',
+        'Cache-Control': 'public, max-age=3600, s-maxage=86400',
       },
     });
   } catch (error) {

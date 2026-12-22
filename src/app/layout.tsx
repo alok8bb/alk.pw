@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Instrument_Serif, Inter } from 'next/font/google';
 import localFont from 'next/font/local';
 import Script from 'next/script';
+import { pageMetadata, siteUrl } from '@/lib/site';
 import './globals.css';
 
 const inter = Inter({
@@ -32,24 +33,13 @@ const fontVariables = [
 ].join(' ');
 
 export const metadata: Metadata = {
-    metadataBase: new URL('https://alk.pw'),
-    title: 'Alok Pawar',
-    description:
-        'Developer working across web, mobile, and blockchain systems.',
-    openGraph: {
+    metadataBase: new URL(siteUrl),
+    ...pageMetadata({
         title: 'Alok Pawar',
         description:
             'Developer working across web, mobile, and blockchain systems.',
-        url: 'https://alk.pw',
-        type: 'website',
-        siteName: 'alk.pw',
-    },
-    twitter: {
-        card: 'summary',
-        title: 'Alok Pawar',
-        description:
-            'Developer working across web, mobile, and blockchain systems.',
-    },
+        path: '/',
+    }),
 };
 
 export default function RootLayout({
@@ -58,12 +48,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html
-            lang="en"
-            className="h-full"
-            data-theme="dark"
-            suppressHydrationWarning
-        >
+        <html lang="en" className="h-full" suppressHydrationWarning>
             <head>
                 <Script id="theme-init" strategy="beforeInteractive">
                     {`let theme;

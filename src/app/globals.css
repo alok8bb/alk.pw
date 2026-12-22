@@ -561,15 +561,23 @@ pre code {
 
 /* Token colors come from the dual Shiki themes set in src/lib/api.ts */
 pre code span {
+    color: var(--shiki-light);
+    font-style: var(--shiki-light-font-style, inherit);
+    font-weight: var(--shiki-light-font-weight, inherit);
+}
+
+:root[data-theme='dark'] pre code span {
     color: var(--shiki-dark);
     font-style: var(--shiki-dark-font-style, inherit);
     font-weight: var(--shiki-dark-font-weight, inherit);
 }
 
-:root[data-theme='light'] pre code span {
-    color: var(--shiki-light);
-    font-style: var(--shiki-light-font-style, inherit);
-    font-weight: var(--shiki-light-font-weight, inherit);
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) pre code span {
+        color: var(--shiki-dark);
+        font-style: var(--shiki-dark-font-style, inherit);
+        font-weight: var(--shiki-dark-font-weight, inherit);
+    }
 }
 
 @layer components {
