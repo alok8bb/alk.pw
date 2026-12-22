@@ -1,9 +1,16 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 export default function NotFound() {
     return (
         <div className="my-auto flex h-full flex-col items-center justify-center gap-3">
-            <img src="https://i.giphy.com/MDJ9IbxxvDUQM.webp" alt="cat" />
+            <Image
+                src="/not-found-cat.webp"
+                alt="cat"
+                width={400}
+                height={225}
+                unoptimized
+            />
             <h1 className="text-foreground w-full text-center text-xl font-semibold">
                 Resource Not Found
             </h1>

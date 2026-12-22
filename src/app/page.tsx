@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/api';
 import CompanyShine from './components/CompanyShine';
@@ -20,13 +21,6 @@ const shortMonthYearFormatter = new Intl.DateTimeFormat('en', {
     year: '2-digit',
     timeZone: 'UTC',
 });
-
-function formatMonthYear(value: string) {
-    if (value === 'present') return 'Present';
-    if (/^\d{4}$/.test(value)) return value;
-
-    return monthYearFormatter.format(new Date(`${value}-01T00:00:00Z`));
-}
 
 function formatShortMonthYear(value: string) {
     if (value === 'present') return 'Present';
@@ -158,7 +152,7 @@ export default async function Home() {
                                                     {experience.company ===
                                                     'Paystream Finance' ? (
                                                         <span className="company-logo inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[5px] align-middle">
-                                                            <img
+                                                            <Image
                                                                 src="/logo/paystream.jpg"
                                                                 alt=""
                                                                 width={16}

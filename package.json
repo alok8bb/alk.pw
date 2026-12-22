@@ -7,7 +7,7 @@
         "prebuild": "node scripts/copy-assets.js",
         "build": "next build",
         "start": "next start",
-        "lint": "next lint"
+        "lint": "oxlint"
     },
     "dependencies": {
         "@leafac/rehype-shiki": "^2.2.1",
@@ -39,6 +39,7 @@
         "@types/node": "^26.1.2",
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.4",
+        "oxlint": "^1.99.0",
         "postcss": "^8.5.25",
         "prettier": "^3.9.6",
         "prettier-plugin-tailwindcss": "^0.8.1",
