@@ -28,7 +28,7 @@ export async function generateMetadata({
         };
     }
 
-    const ogImageUrl = `/api/og?slug=${id}`;
+    const ogImageUrl = `/og/${id}`;
 
     return {
         title: post.title,

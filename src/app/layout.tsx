@@ -39,6 +39,7 @@ export const metadata: Metadata = {
         description:
             'Developer working across web, mobile, and blockchain systems.',
         path: '/',
+        image: 'home',
     }),
 };
 

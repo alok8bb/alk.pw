@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
     description:
         'How Alok Pawar got into software, interests beyond work, and setup.',
     path: '/more',
+    image: 'about',
 });
 
 const setup = [

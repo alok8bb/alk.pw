@@ -6,6 +6,7 @@ export const metadata = pageMetadata({
     title: 'Brokenstack',
     description: 'Blog and notes by Alok.',
     path: '/blog',
+    image: 'blog',
 });
 
 export default async function BlogPage() {
