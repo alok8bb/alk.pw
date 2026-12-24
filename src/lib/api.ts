@@ -62,6 +62,8 @@ export async function getPostById(id: string): Promise<Post | null> {
   
   try {
     const { data, content } = matter(await fs.promises.readFile(fullPath, 'utf8'))
+    // `draft: true` in the frontmatter hides a post from the whole site
+    if (data.draft === true) return null
 
     const html = await parser.process(content)
 

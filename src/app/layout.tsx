@@ -65,18 +65,6 @@ export default function RootLayout({
                 <div className="mx-auto flex min-h-screen max-w-200 flex-col px-6 pt-12 pb-8 sm:pt-16 sm:pb-10">
                     {children}
                 </div>
-                <Script
-                    id="plausible-init"
-                    strategy="afterInteractive"
-                    dangerouslySetInnerHTML={{
-                        __html: `window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }`,
-                    }}
-                />
-                <Script
-                    data-domain="alk.pw"
-                    strategy="lazyOnload"
-                    src="https://analytics.alk.pw/js/script.file-downloads.hash.outbound-links.pageview-props.revenue.tagged-events.js"
-                />
             </body>
         </html>
     );

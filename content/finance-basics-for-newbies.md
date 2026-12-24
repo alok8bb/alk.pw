@@ -3,6 +3,7 @@ title: 'Finance Basics for Newbies'
 description: "Let's go over some things that you should know when it comes to money and how to manage it."
 pubDate: '2025-09-10'
 category: 'life'
+draft: true
 ---
 
 In this blog, we'll go over the basic things everyone should know of before making financial decisions – from saving and budgeting, to investing and avoiding common mistakes.
